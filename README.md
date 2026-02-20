@@ -22,3 +22,5 @@ Study Materials Created
 
   Open docs/study-guide.md and start with the Swift paper (you already have
    the PDF). The key-concepts cheat sheet is your reference while reading.
+
+Winner of recent A2RL DLC Drone competition: https://arxiv.org/html/2601.15222v1
