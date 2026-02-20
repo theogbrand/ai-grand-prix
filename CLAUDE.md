@@ -33,3 +33,7 @@ AI agent for autonomous drone racing. Phase 1 target: virtual qualifier on DCL s
 
 ## Package Manager
 Uses `uv` for Python package management.
+
+## Learned User Preferences
+
+## Learned Workspace Facts

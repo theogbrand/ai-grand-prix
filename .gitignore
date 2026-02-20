@@ -38,3 +38,5 @@ Thumbs.db
 
 # Gym-pybullet-drones (cloned repo)
 gym-pybullet-drones/
+
+.cursor
