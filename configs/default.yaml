@@ -1,0 +1,62 @@
+# PPO Training Configuration — Swift-style
+
+# Environment
+env:
+  gate_size: 1.0
+  max_steps: 1500
+  domain_randomization: true
+  dr_range: 0.1  # 10% param randomization
+  curriculum_start: 0
+
+# Gate layout (simple oval, 4 gates)
+gates:
+  positions:
+    - [2.0, 0.0, 1.0]
+    - [2.0, 2.0, 1.0]
+    - [0.0, 2.0, 1.0]
+    - [0.0, 0.0, 1.0]
+  yaws: [0.0, 1.5708, 3.1416, -1.5708]
+
+# Reward weights
+reward:
+  progress_weight: 1.0
+  gate_bonus: 10.0
+  perception_weight: 0.1
+  smoothness_weight: 0.01
+  action_change_weight: 0.01
+  crash_penalty: 5.0
+  time_penalty: 0.001
+
+# PPO hyperparameters (Swift-inspired)
+ppo:
+  learning_rate: 3.0e-4
+  n_steps: 1500          # steps per rollout (= episode length)
+  batch_size: 64
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+
+# Policy network (Swift architecture)
+policy:
+  net_arch: [128, 128]   # 2-layer MLP
+  activation: LeakyReLU
+
+# Training
+training:
+  total_timesteps: 10_000_000
+  n_envs: 8               # parallel environments (increase for GPU)
+  eval_freq: 50_000
+  save_freq: 100_000
+  log_dir: logs/
+  checkpoint_dir: checkpoints/
+  seed: 42
+
+# Curriculum
+curriculum:
+  enabled: true
+  advance_threshold: 0.8   # success rate to advance
+  eval_episodes: 20

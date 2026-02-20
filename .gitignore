@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Training artifacts
+checkpoints/
+logs/
+runs/
+wandb/
+*.zip
+*.tar.gz
+
+# Large files
+*.pdf
+*.mp4
+*.avi
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PyBullet
+*.urdf.bak
+
+# Gym-pybullet-drones (cloned repo)
+gym-pybullet-drones/
